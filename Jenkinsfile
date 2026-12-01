@@ -83,7 +83,7 @@ pipeline {
 
         stage ('Building and Tagging Docker Image') {
             steps {
-                withDockerRegistry(credentialsId: 'docker-cred') {
+                withDockerRegistry(credentialsId: 'docker-cred', url: '') {
                     sh 'docker image build -t "${DOCKER_IMAGE}:${IMAGE_TAG}" .'
                 }
             }
@@ -98,7 +98,7 @@ pipeline {
 
         stage ('Pushing the Image to DockerHub') {
             steps {
-                withDockerRegistry(credentialsId: 'docker-cred') {
+                withDockerRegistry(credentialsId: 'docker-cred', url: '') {
                     sh 'docker push "${DOCKER_IMAGE}:${IMAGE_TAG}"'
                 }
             }
