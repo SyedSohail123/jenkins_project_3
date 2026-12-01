@@ -120,7 +120,7 @@ pipeline {
                         sed -i "s|image:.*|image: ${DOCKER_IMAGE}:${IMAGE_TAG}|" deployment-service.yaml
                         git add deployment-service.yaml 
                         git diff --cached --quiet || git commit -m "Updated image to ${IMAGE_TAG}"
-                        git push "https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}" HEAD:main
+                        git push "https://x-access-token:${GITHUB_TOKEN}@://github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}.git" HEAD:main
                         '''
                     }
                }
