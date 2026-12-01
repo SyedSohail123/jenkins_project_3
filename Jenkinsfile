@@ -14,7 +14,7 @@ pipeline {
         SCANNER_HOME = tool 'sonar-scanner'
         DOCKER_IMAGE = "syedsohail321/ecommerce_app_2"
         GIT_REPO_NAME = "jenkins_project_3"
-        GIT_USER_NAME = "syedsohail123"
+        GIT_USER_NAME = "SyedSohail123"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     
     }
@@ -105,23 +105,25 @@ pipeline {
         }
 
         stage ('Updating the Deployment File') {
-            script {
-                withCredentials([string(credentialsId: 'github-cred', variable: 'GITHUB_TOKEN')]) {
-                    sh '''
-                    set -e
-                    git config user.name "Syed Sohail"
-                    git config user.email "sohaildevops.1992@gmail.com"
+            steps {
+                script {
+                    withCredentials([string(credentialsId: 'github-cred', variable: 'GITHUB_TOKEN')]) {
+                        sh '''
+                        set -e
+                        git config user.name "Syed Sohail"
+                        git config user.email "sohaildevops.1992@gmail.com"
 
-                    git fetch origin
-                    git checkout main
-                    git reset --hard origin/main
+                        git fetch origin
+                        git checkout main
+                        git reset --hard origin/main
 
-                    sed -i "s|image:.*|image: ${DOCKER_IMAGE}:${BUILD_NUMBER}" deployment-service.yaml
-                    git add deployment-service.yaml 
-                    git diff --cached --quiet || git commit -m "Updated image to ${IMAGE_TAG}"
-                    git push "https://${GIT_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}" HEAD:main
-                    '''
-                }
+                        sed -i "s|image:.*|image: ${DOCKER_IMAGE}:${IMAGE_TAG}|" deployment-service.yaml
+                        git add deployment-service.yaml 
+                        git diff --cached --quiet || git commit -m "Updated image to ${IMAGE_TAG}"
+                        git push "https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}" HEAD:main
+                        '''
+                    }
+               }
             }
         }
 
