@@ -162,16 +162,16 @@ pipeline {
                 """
 
                 emailext(
-                    // subject: "${jobName} - ${buildNumber} - ${pipelineStatus.toUpperCase()}",
-                    // body: body,
-                    // to: 'sohailnitw9@gmail.com',
-                    // from: 'sohailnitw9@gmail.com',
-                    // replyTo: 'sohailnitw9@gmail.com',
-                    // mimeType: 'text/html',
-                    // attachmentsPattern: 'trivy-image-report.html, trivy-fs-report.html'
-                    subject: "Jenkins Test - Build ${BUILD_NUMBER}",
-                    body: "This is a test email from Jenkins. Build URL: ${BUILD_URL}",
-                    to: 'sohailnitw9@gmail.com'
+                    subject: "${jobName} - ${buildNumber} - ${pipelineStatus.toUpperCase()}",
+                    body: body,
+                    to: 'sohailnitw9@gmail.com',
+                    from: 'sohailnitw9@gmail.com',
+                    replyTo: 'sohailnitw9@gmail.com',
+                    mimeType: 'text/html',
+                    attachmentsPattern: 'trivy-image-report.html, trivy-fs-report.html'
+                    // subject: "Jenkins Test - Build ${BUILD_NUMBER}",
+                    // body: "This is a test email from Jenkins. Build URL: ${BUILD_URL}",
+                    // to: 'sohailnitw9@gmail.com'
                 )
             }
         }
