@@ -137,6 +137,23 @@ pipeline {
                 }
             }
         }
+
+        stage ('Deploy to Kubernetes') {
+            steps {
+                withKubeConfig(caCertificate: '', clusterName: 'kastro-eks', contextName: '', credentialsId: 'k8-token', namespace: 'webapps', restrictKubeConfigAccess: false, serverUrl: 'https://906738AA73564060F071C9275B2A2059.gr7.us-east-1.eks.amazonaws.com') {
+                    sh "kubectl apply -f deployment-service.yaml -n webapps"
+                }
+            }
+        }
+
+        stage ('Verify the Deployment') {
+            steps {
+                withKubeConfig(caCertificate: '', clusterName: 'kastro-eks', contextName: '', credentialsId: 'k8-token', namespace: 'webapps', restrictKubeConfigAccess: false, serverUrl: 'https://906738AA73564060F071C9275B2A2059.gr7.us-east-1.eks.amazonaws.com') {
+                    sh "kubectl get pods -n webapps"
+                    sh "kubectl get svc -n webapps"
+                }
+            }
+        }
     }
 
     post {
